@@ -124,8 +124,7 @@
 	        angle: 0,
 	        rx: 0,
 	        ry: 0,
-	        rz: 0,
-	        skew: { x: 0, y: 0 }
+	        rz: 0
 	    };
 	    requestElementUpdate();
 	}
@@ -134,8 +133,7 @@
 	    var value = [
 	        'translate3d(' + transform.translate.x + 'px, ' + transform.translate.y + 'px, 0)',
 	        'scale(' + transform.scale + ', ' + transform.scale + ')',
-	        'rotate3d('+ transform.rx +','+ transform.ry +','+ transform.rz +','+  transform.angle + 'deg)',
-	        'skew(' + transform.skew.x + 'deg, ' + transform.skew.y + 'deg)'
+	        'rotate3d('+ transform.rx +','+ transform.ry +','+ transform.rz +','+  transform.angle + 'deg)'
 	    ];
 
 	    value = value.join(" ");
@@ -190,17 +188,11 @@
 	    requestElementUpdate();
 	}
 
-	function clamp(val, min, max) {
-	    return Math.max(min, Math.min(max, val));
-	}
-
 	function onSwipe(ev) {
-	    var maxSkew = 45;
-	    var factor = 20;
-	    transform.skew = {
-	        x: clamp(ev.velocityX * factor, -maxSkew, maxSkew),
-	        y: clamp(ev.velocityY * factor, -maxSkew, maxSkew)
-	    };
+	    var angle = 50;
+	    transform.ry = (ev.direction & Hammer.DIRECTION_HORIZONTAL) ? 1 : 0;
+	    transform.rx = (ev.direction & Hammer.DIRECTION_VERTICAL) ? 1 : 0;
+	    transform.angle = (ev.direction & (Hammer.DIRECTION_RIGHT | Hammer.DIRECTION_UP)) ? angle : -angle;
 
 	    clearTimeout(timer);
 	    timer = setTimeout(function () {
