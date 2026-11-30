@@ -289,7 +289,7 @@ Hammer.on(window, "load resize scroll", function(ev) {
 	console.log(ev.type);
 });
 ````
- 
+
 ### Hammer.off(element, types, handler)
 Like `Hammer.on`, this is a wrapper around `removeEventListener` that accepts multiple event types.
 
