@@ -17,11 +17,80 @@ $yellow: #ffdd00;
 @import "settings";
 @import "normalize";
 @import "foundation";
+@import "theme";
 @import "highlight";
 
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-link);
+
+  &:hover,
+  &:focus {
+    color: var(--color-link-hover);
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-heading);
+
+  small {
+    color: var(--color-text-muted);
+  }
+}
+
+.subheader {
+  color: var(--color-text-muted);
+}
+
+hr {
+  border-color: var(--color-border);
+}
+
+abbr, acronym {
+  color: var(--color-text);
+  border-bottom-color: var(--color-border);
+}
+
+table {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+
+  caption {
+    color: var(--color-heading);
+  }
+
+  thead,
+  tfoot {
+    background: var(--color-surface-header);
+
+    tr th,
+    tr td {
+      color: var(--color-text-table);
+    }
+  }
+
+  tr {
+    th,
+    td {
+      color: var(--color-text-table);
+    }
+
+    &.even,
+    &.alt,
+    &:nth-of-type(even) {
+      background: var(--color-surface-alt);
+    }
+  }
+}
+
 code {
-  background: #f8f8f8;
-  border: solid 1px #ddd;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: solid 1px var(--color-border);
   font-size: 13px;
   padding: 0 4px;
   border-radius: 3px;
@@ -29,10 +98,23 @@ code {
 
 blockquote {
   padding: 10px 15px;
-  border: solid 1px #ddd;
+  border: solid 1px var(--color-border);
   font-size: 90%;
+  color: var(--color-text-muted);
 
-  p { font-size: 1em; }
+  p {
+    font-size: 1em;
+    color: var(--color-text-muted);
+  }
+
+  cite {
+    color: var(--color-text-cite);
+
+    a,
+    a:visited {
+      color: var(--color-text-cite);
+    }
+  }
 
   :first-child { margin-top: 0; }
   :last-child { margin-bottom: 0; }
@@ -42,8 +124,8 @@ blockquote {
   display: block;
   overflow-x: auto;
   padding: 0.2em;
-  color: #333;
-  background: #f8f8f8;
+  color: var(--syntax-text);
+  background: var(--color-surface);
   margin-bottom: $paragraph-margin-bottom;
 }
 
@@ -56,6 +138,7 @@ pre {
 
   code {
     padding: 0;
+    color: inherit;
     background: none;
     border: none;
     font-size: inherit;
@@ -69,7 +152,7 @@ h3, h4, h5, h6 {
   margin-bottom: 5px;
 }
 
-h4 { color: #000; text-transform: uppercase; font-size: 1em; margin-bottom: 5px; }
+h4 { color: var(--color-heading-strong); text-transform: uppercase; font-size: 1em; margin-bottom: 5px; }
 
 .edit-this-page {
   text-align: right;
@@ -77,8 +160,8 @@ h4 { color: #000; text-transform: uppercase; font-size: 1em; margin-bottom: 5px;
 }
 
 .header {
-  background: $red;
-  color: #fff;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
   padding-top: 20px;
   padding-bottom: 10px;
   margin-bottom: 25px;
@@ -91,9 +174,14 @@ h4 { color: #000; text-transform: uppercase; font-size: 1em; margin-bottom: 5px;
   }
 
   a {
-    color: #fff;
+    color: var(--color-on-brand);
     font-weight: bold;
     text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: var(--color-on-brand);
+    }
   }
 
   @media #{$medium-up} {
@@ -107,7 +195,7 @@ h4 { color: #000; text-transform: uppercase; font-size: 1em; margin-bottom: 5px;
   display: block;
   margin-bottom: 15px;
   font-weight: bold;
-  color: $red !important;
+  color: var(--color-brand-text) !important;
 }
 
 .sidebar { display: none; }
@@ -117,7 +205,7 @@ h4 { color: #000; text-transform: uppercase; font-size: 1em; margin-bottom: 5px;
   .toggle-sidebar { display: none; }
   .sidebar {
     display: block;
-    border-right: solid 1px #eee;
+    border-right: solid 1px var(--color-border-subtle);
   }
 }
 
@@ -134,8 +222,21 @@ h4 { color: #000; text-transform: uppercase; font-size: 1em; margin-bottom: 5px;
 
   ul.side-nav {
     margin-bottom: 15px;
-    li a {
-      padding: 3px 0;
+    li {
+      a:not(.button) {
+        padding: 3px 0;
+        color: var(--color-brand-text);
+
+        &:hover,
+        &:focus {
+          background: var(--color-side-nav-hover-bg);
+          color: var(--color-brand-text-hover);
+        }
+      }
+
+      &.active > a:first-child:not(.button) {
+        color: var(--color-brand-text-hover);
+      }
     }
   }
 }
@@ -156,7 +257,7 @@ h4 { color: #000; text-transform: uppercase; font-size: 1em; margin-bottom: 5px;
 }
 
 .homepage {
-  background: $red;
+  background: var(--color-brand);
 
   ::selection {
     background: none;
@@ -180,7 +281,7 @@ h4 { color: #000; text-transform: uppercase; font-size: 1em; margin-bottom: 5px;
 }
 
 .splash {
-  color: #fff;
+  color: var(--color-on-brand);
 
 
   h1 {
@@ -190,7 +291,7 @@ h4 { color: #000; text-transform: uppercase; font-size: 1em; margin-bottom: 5px;
     line-height: normal;
     padding: .7em 0;
     margin-bottom: 25px;
-    color: #fff;
+    color: var(--color-on-brand);
   }
 
   @media #{$medium-up} {
@@ -198,8 +299,8 @@ h4 { color: #000; text-transform: uppercase; font-size: 1em; margin-bottom: 5px;
   }
 
   .download {
-    background: $yellow;
-    color: #222;
+    background: var(--color-accent-yellow);
+    color: var(--color-accent-yellow-text);
     font-size: 1.4em;
     line-height: 1;
     border-radius: 3px;

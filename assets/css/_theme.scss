@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light dark;
+
+  // Brand & accents
+  --color-brand: #E63B34;
+  --color-brand-text: #E63B34;
+  --color-brand-text-hover: #ed7671;
+  --color-on-brand: #fff;
+  --color-accent-yellow: #ffdd00;
+  --color-accent-yellow-text: #222;
+  --color-demo-screen: #bee2ea;
+  --color-demo-hitarea: #fff;
+
+  // Surfaces
+  --color-bg: #fff;
+  --color-surface: #f8f8f8;
+  --color-surface-header: #f5f5f5;
+  --color-surface-alt: #f9f9f9;
+  --color-side-nav-hover-bg: rgba(0, 0, 0, 0.025);
+
+  // Text
+  --color-text: #333;
+  --color-text-table: #222;
+  --color-heading: #222;
+  --color-heading-strong: #000;
+  --color-text-muted: #6f6f6f;
+  --color-text-cite: #555;
+
+  // Links
+  --color-link: #008CBA;
+  --color-link-hover: #0078a0;
+
+  // Borders
+  --color-border: #ddd;
+  --color-border-subtle: #eee;
+
+  // Syntax highlighting (GitHub Light)
+  --syntax-text: #333;
+  --syntax-comment: #999988;
+  --syntax-comment-special: #999999;
+  --syntax-error: #a61717;
+  --syntax-error-bg: #e3d2d2;
+  --syntax-diff-del: #000000;
+  --syntax-diff-del-bg: #ffdddd;
+  --syntax-diff-del-specific-bg: #ffaaaa;
+  --syntax-diff-ins: #000000;
+  --syntax-diff-ins-bg: #ddffdd;
+  --syntax-diff-ins-specific-bg: #aaffaa;
+  --syntax-generic-error: #aa0000;
+  --syntax-generic-heading: #999999;
+  --syntax-generic-output: #888888;
+  --syntax-generic-prompt: #555555;
+  --syntax-generic-subheading: #aaaaaa;
+  --syntax-type: #445588;
+  --syntax-number: #009999;
+  --syntax-string: #d14;
+  --syntax-regex: #009926;
+  --syntax-symbol: #990073;
+  --syntax-attr: #008080;
+  --syntax-builtin: #0086B3;
+  --syntax-entity: #800080;
+  --syntax-function: #990000;
+  --syntax-namespace: #555555;
+  --syntax-tag: #000080;
+  --syntax-whitespace: #bbbbbb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    // Keep Hammer's signature red for brand surfaces; slightly lighten red text for WCAG AA contrast on dark bg
+    --color-brand: #E63B34;
+    --color-brand-text: #ff6b63;
+    --color-brand-text-hover: #ff948e;
+
+    // Surfaces
+    --color-bg: #16181a;
+    --color-surface: #1f2328;
+    --color-surface-header: #24292f;
+    --color-surface-alt: #1b1f23;
+    --color-side-nav-hover-bg: rgba(255, 255, 255, 0.05);
+
+    // Text
+    --color-text: #e6e8eb;
+    --color-text-table: #e6e8eb;
+    --color-heading: #f5f6f8;
+    --color-heading-strong: #ffffff;
+    --color-text-muted: #9ca3af;
+    --color-text-cite: #adb5bd;
+
+    // Links
+    --color-link: #4fc3f7;
+    --color-link-hover: #81d4fa;
+
+    // Borders
+    --color-border: #30363d;
+    --color-border-subtle: #262b31;
+
+    // Syntax highlighting (GitHub Dark-inspired)
+    --syntax-text: #e6edf3;
+    --syntax-comment: #8b949e;
+    --syntax-comment-special: #8b949e;
+    --syntax-error: #ff7b72;
+    --syntax-error-bg: #490202;
+    --syntax-diff-del: #ffdcd7;
+    --syntax-diff-del-bg: #67060c;
+    --syntax-diff-del-specific-bg: #8e1519;
+    --syntax-diff-ins: #aff5b4;
+    --syntax-diff-ins-bg: #033a16;
+    --syntax-diff-ins-specific-bg: #196c2e;
+    --syntax-generic-error: #ff7b72;
+    --syntax-generic-heading: #79c0ff;
+    --syntax-generic-output: #8b949e;
+    --syntax-generic-prompt: #8b949e;
+    --syntax-generic-subheading: #79c0ff;
+    --syntax-type: #ffa657;
+    --syntax-number: #79c0ff;
+    --syntax-string: #a5d6ff;
+    --syntax-regex: #7ee787;
+    --syntax-symbol: #d2a8ff;
+    --syntax-attr: #79c0ff;
+    --syntax-builtin: #79c0ff;
+    --syntax-entity: #d2a8ff;
+    --syntax-function: #d2a8ff;
+    --syntax-namespace: #ffa657;
+    --syntax-tag: #7ee787;
+    --syntax-whitespace: #484f58;
+  }
+}
